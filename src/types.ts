@@ -63,3 +63,10 @@ export interface ContactMessage {
   isRead: boolean;
   createdAt: string;
 }
+
+export interface Article {
+  id: string;
+  title: string;
+  // ...your other fields...
+  updatedAt?: string; // <-- Add this line
+}
