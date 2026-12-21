@@ -5,10 +5,10 @@ import { profile } from "../data/researcherData";
 
 const navItems = [
   { id: "overview", label: "Overview" },
-  { id: "research", label: "Research Projects" },
+  { id: "research", label: "Research Projects In Progress" },
   { id: "publications", label: "Publications" },
   { id: "articles", label: "Articles" },
-  { id: "designs", label: "Research Designs" },
+  // { id: "designs", label: "Research Designs" },
   { id: "about-cv", label: "About & CV" },
 ];
 
@@ -60,7 +60,10 @@ export default function Navbar({ activeSection }: { activeSection: string }) {
           </div>
         </a>
 
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1">
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center gap-1"
+        >
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -72,7 +75,9 @@ export default function Navbar({ activeSection }: { activeSection: string }) {
                   scrollTo(item.id);
                 }}
                 className={`relative px-3.5 py-2 text-sm font-medium rounded-md transition-colors ${
-                  isActive ? "text-[#8C1D24]" : "text-[#475569] hover:text-[#111827]"
+                  isActive
+                    ? "text-[#8C1D24]"
+                    : "text-[#475569] hover:text-[#111827]"
                 }`}
               >
                 {item.label}
@@ -106,10 +111,16 @@ export default function Navbar({ activeSection }: { activeSection: string }) {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             className="md:hidden p-2 rounded-lg border border-[#E6E2DA] bg-white text-[#111827] hover:bg-[#F3F1EC]"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>
