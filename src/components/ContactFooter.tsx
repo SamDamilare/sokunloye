@@ -1,7 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Mail, Copy, Check, Send, MapPin, ArrowUpRight, LayoutDashboard, Loader2 } from "lucide-react";
+import {
+  Mail,
+  Copy,
+  Check,
+  Send,
+  MapPin,
+  ArrowUpRight,
+  LayoutDashboard,
+  Loader2,
+} from "lucide-react";
 import { profile } from "../data/researcherData";
 import { isSupabaseConfigured } from "../lib/supabase";
 import { submitContactMessage } from "../services/supabaseApi";
@@ -10,7 +19,9 @@ import type { FormEvent } from "react";
 export default function ContactFooter() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [submittedMode, setSubmittedMode] = useState<"supabase" | "mailto" | null>(null);
+  const [submittedMode, setSubmittedMode] = useState<
+    "supabase" | "mailto" | null
+  >(null);
   const [submitError, setSubmitError] = useState("");
   const [formState, setFormState] = useState({
     name: "",
@@ -44,7 +55,11 @@ export default function ContactFooter() {
       await submitContactMessage(formState);
       setSubmittedMode("supabase");
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Unable to send message right now. Please try again.");
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to send message right now. Please try again.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -63,11 +78,11 @@ export default function ContactFooter() {
   };
 
   const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(
-    `[${formState.topic}] Inquiry from ${formState.name || "Website Visitor"}`
+    `[${formState.topic}] Inquiry from ${formState.name || "Website Visitor"}`,
   )}&body=${encodeURIComponent(
     `${formState.message}\n\n— ${formState.name} (${formState.email})${
       formState.organization ? ` · ${formState.organization}` : ""
-    }`
+    }`,
   )}`;
 
   return (
@@ -85,9 +100,9 @@ export default function ContactFooter() {
                   Research Inquiries &amp; Collaborations
                 </h2>
                 <p className="text-[#475569] mt-3 leading-relaxed">
-                  Available for faculty and postdoctoral opportunities, interdisciplinary
-                  research grants, invited talks, and audience &amp; crisis communication
-                  advisory.
+                  Available for faculty and postdoctoral opportunities,
+                  interdisciplinary research grants, invited talks, and audience
+                  &amp; crisis communication advisory.
                 </p>
               </div>
 
@@ -102,7 +117,7 @@ export default function ContactFooter() {
                       className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#111827] hover:text-[#8C1D24] transition-colors break-all"
                     >
                       <Mail className="w-4 h-4 text-[#8C1D24] shrink-0" />
-                      <span>{profile.email}</span>
+                      <span>oluwabusayo.okunloye@ttu.edu</span>
                     </a>
                     <button
                       type="button"
@@ -148,8 +163,10 @@ export default function ContactFooter() {
                     Inquiry Sent Successfully
                   </h3>
                   <p className="text-sm text-[#475569] max-w-md mx-auto">
-                    Thank you, <span className="font-semibold">{formState.name}</span>. Your
-                    message has been delivered to Dr. Okunloye&apos;s researcher dashboard inbox.
+                    Thank you,{" "}
+                    <span className="font-semibold">{formState.name}</span>.
+                    Your message has been delivered to Dr. Okunloye&apos;s
+                    researcher dashboard inbox.
                   </p>
                   <button
                     type="button"
@@ -168,8 +185,9 @@ export default function ContactFooter() {
                     Message Draft Ready
                   </h3>
                   <p className="text-sm text-[#475569] max-w-md mx-auto">
-                    Supabase environment variables are not connected yet, so click below to
-                    send your prepared inquiry directly via your email client to{" "}
+                    Supabase environment variables are not connected yet, so
+                    click below to send your prepared inquiry directly via your
+                    email client to{" "}
                     <span className="font-semibold">{profile.email}</span>.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -271,9 +289,13 @@ export default function ContactFooter() {
                         className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E6E2DA] text-sm text-[#111827] focus:outline-none focus:border-[#8C1D24]"
                       >
                         <option>Research Collaboration</option>
-                        <option>Academic Position / Postdoctoral Inquiry</option>
+                        <option>
+                          Academic Position / Postdoctoral Inquiry
+                        </option>
                         <option>Speaking / Invited Lecture</option>
-                        <option>Audience &amp; Crisis Insights Consulting</option>
+                        <option>
+                          Audience &amp; Crisis Insights Consulting
+                        </option>
                       </select>
                     </div>
                   </div>
@@ -318,7 +340,9 @@ export default function ContactFooter() {
                       <>
                         <Send className="w-4 h-4" />
                         <span>
-                          {isSupabaseConfigured ? "Send Message" : "Prepare Inquiry Email"}
+                          {isSupabaseConfigured
+                            ? "Send Message"
+                            : "Prepare Inquiry Email"}
                         </span>
                       </>
                     )}
@@ -352,7 +376,10 @@ export default function ContactFooter() {
               <LayoutDashboard className="w-3.5 h-3.5" />
               <span>Researcher Dashboard</span>
             </Link>
-            <a href="#overview" className="hover:text-[#111827] transition-colors">
+            <a
+              href="#overview"
+              className="hover:text-[#111827] transition-colors"
+            >
               Back to top ↑
             </a>
           </div>

@@ -4,11 +4,14 @@ export const profile = {
   credentials: "PhD, M.A., Media and Communication",
   affiliation: "Texas Tech University",
   roleTitle: "Media & Communication Researcher · Research Methods Instructor",
-  email: "oluwabusayo.okunloye@ttu.edu",
+  // email: "oluwabusayo.okunloye@ttu.edu",
+  email: "contactme@sayookunloye.com",
   portraitSrc: "/images/portrait.png",
-  portraitAlt: "Dr. Oluwabusayo 'Sayo' Okunloye in doctoral graduation regalia at Texas Tech University",
+  portraitAlt:
+    "Dr. Oluwabusayo 'Sayo' Okunloye in doctoral graduation regalia at Texas Tech University",
   heroEyebrow: "Media & Communication Scholar · Texas Tech University",
-  heroHeadline: "How stories are told, how they spread, and how they shape public trust.",
+  heroHeadline:
+    "How stories are told, how they spread, and how they shape public trust.",
   heroSubtitle:
     "I am a communication and audience insights researcher combining experimental design, computational text analysis, and qualitative inquiry to help organizations understand public trust across health, crisis, and digital media.",
   metrics: [
@@ -30,7 +33,8 @@ export const roleTracks = [
     id: "academic",
     category: "Academic & Teaching",
     accent: "crimson",
-    summary: "Advancing theory-driven mixed-methods research and training the next generation of communication scholars.",
+    summary:
+      "Advancing theory-driven mixed-methods research and training the next generation of communication scholars.",
     roles: [
       "Assistant Professor (Strategic, Health, or Media Communication)",
       "Postdoctoral Researcher",
@@ -41,7 +45,8 @@ export const roleTracks = [
     id: "policy",
     category: "Research & Policy",
     accent: "teal",
-    summary: "Investigating institutional credibility, health disparities, misinformation dynamics, and crisis resilience.",
+    summary:
+      "Investigating institutional credibility, health disparities, misinformation dynamics, and crisis resilience.",
     roles: [
       "Health Communication Researcher",
       "Trust & Misinformation Researcher",
@@ -52,7 +57,8 @@ export const roleTracks = [
     id: "industry",
     category: "Industry & Insights",
     accent: "slate",
-    summary: "Translating public discourse, social listening, and experimental testing into actionable brand decisions.",
+    summary:
+      "Translating public discourse, social listening, and experimental testing into actionable brand decisions.",
     roles: [
       "Communication & Audience Insights Analyst",
       "Social Listening / Media Intelligence Analyst",
@@ -83,7 +89,8 @@ export const researchProjects = [
     status: "Ongoing Study",
     methods: ["Experiment Design", "AI Personas", "Persuasion"],
     image: "/images/project-weightloss.png",
-    imageAlt: "Woman holding a smartphone and a supplement bottle representing digital health persuasion",
+    imageAlt:
+      "Woman holding a smartphone and a supplement bottle representing digital health persuasion",
     summary:
       "Investigates how AI-persona advertisements that cast physicians as dismissive affect women's trust in medical professionals and willingness to purchase unregulated supplements.",
     designDetails:
@@ -99,7 +106,8 @@ export const researchProjects = [
     status: "Doctoral Dissertation",
     methods: ["Visual-Verbal Analysis", "Qualitative Content Analysis"],
     image: "/images/project-physicians.png",
-    imageAlt: "Physician examining a masked child alongside family during a medical visit",
+    imageAlt:
+      "Physician examining a masked child alongside family during a medical visit",
     summary:
       "Compares how the American Medical Association (AMA) and mainstream news media framed physicians' roles and responsibilities during COVID-19 amid racial and ethnic health disparities.",
     designDetails:
@@ -115,7 +123,8 @@ export const researchProjects = [
     status: "NSF / CI Compass Research",
     methods: ["Qualitative Interviews (N = 45)", "NSF Major Facilities"],
     image: "/images/project-bigscience.png",
-    imageAlt: "Polar research vessel operating in icy waters representing NSF Major Facilities",
+    imageAlt:
+      "Polar research vessel operating in icy waters representing NSF Major Facilities",
     summary:
       "Examines how large-scale scientific organizations sustained complex research missions through COVID-19 using ten adaptive strategies, with operational flexibility at the core.",
     designDetails:
@@ -131,7 +140,8 @@ export const researchProjects = [
     status: "Published in Public Relations Review",
     methods: ["Survey", "Content Analysis", "Interviews"],
     image: "/images/project-nigeria.png",
-    imageAlt: "News media framing of the 2014 Chibok schoolgirls abduction crisis response in Nigeria",
+    imageAlt:
+      "News media framing of the 2014 Chibok schoolgirls abduction crisis response in Nigeria",
     summary:
       "Compares the Nigerian government's crisis communication strategies and public reception following Boko Haram's 2014 Chibok and 2018 Dapchi schoolgirl kidnappings.",
     designDetails:
@@ -147,7 +157,8 @@ export const publications = [
     type: "Journal Article",
     year: "2026",
     venue: "Howard Journal of Communications",
-    title: "Legitimizing Protest and Exposing Racism: U.S.–U.K. Media Frames of George Floyd's Death and BLM",
+    title:
+      "Legitimizing Protest and Exposing Racism: U.S.–U.K. Media Frames of George Floyd's Death and BLM",
     authors: "Okunloye, O., & Santillana, M.",
     citation:
       "Okunloye, O., & Santillana, M. (2026). Legitimizing protest and exposing racism: U.S.–U.K. media frames of George Floyd's death and BLM. Howard Journal of Communications.",
@@ -158,7 +169,8 @@ export const publications = [
     type: "Journal Article",
     year: "2023",
     venue: "International Journal of Communication",
-    title: "The Linguistic and Message Features Driving Information Diffusion on Twitter: The Case of #RevolutionNow in Nigeria",
+    title:
+      "The Linguistic and Message Features Driving Information Diffusion on Twitter: The Case of #RevolutionNow in Nigeria",
     authors: "Okunloye, O., Kee, K. F., Cummins, R. G., & Zhang, W.",
     citation:
       "Okunloye, O., Kee, K. F., Cummins, R. G., & Zhang, W. (2023). The linguistic and message features driving information diffusion on Twitter: The case of #RevolutionNow in Nigeria. International Journal of Communication, 17, 1696–1720.",
@@ -169,7 +181,8 @@ export const publications = [
     type: "Journal Article",
     year: "2022",
     venue: "Public Relations Review",
-    title: "A Tale of Two Kidnappings: Government Response to Chibok & Dapchi Attacks in Nigeria",
+    title:
+      "A Tale of Two Kidnappings: Government Response to Chibok & Dapchi Attacks in Nigeria",
     authors: "Adegbola, O., & Okunloye, O.",
     citation:
       "Adegbola, O., & Okunloye, O. (2022). A tale of two kidnappings: Government response to Chibok & Dapchi attacks in Nigeria. Public Relations Review.",
@@ -180,7 +193,8 @@ export const publications = [
     type: "Dissertation",
     year: "TTU",
     venue: "Texas Tech University",
-    title: "Treatment Responsibility in Racial and Ethnic COVID-19 Disparities: How Do Physicians Matter?",
+    title:
+      "Treatment Responsibility in Racial and Ethnic COVID-19 Disparities: How Do Physicians Matter?",
     authors: "Okunloye, O. S.",
     citation:
       "Okunloye, O. S. Treatment responsibility in racial and ethnic COVID-19 disparities: How do physicians matter? [Doctoral dissertation, Texas Tech University].",
@@ -191,11 +205,16 @@ export const publications = [
     type: "Collaborative Research",
     year: "NSF",
     venue: "CI Compass · NSF Major Facilities",
-    title: "Adoption of Communication Channels During COVID-19: Trends Among NSF Major Facilities in the U.S.",
+    title:
+      "Adoption of Communication Channels During COVID-19: Trends Among NSF Major Facilities in the U.S.",
     authors: "Okunloye, O., Hasan, M., Kee, K. F., & Deelman, E.",
     citation:
       "Okunloye, O., Hasan, M., Kee, K. F., & Deelman, E. Adoption of communication channels during COVID-19: Trends among NSF Major Facilities in the U.S. CI Compass / Texas Tech University.",
-    tags: ["Organizational Resilience", "NSF Major Facilities", "Channel Adoption"],
+    tags: [
+      "Organizational Resilience",
+      "NSF Major Facilities",
+      "Channel Adoption",
+    ],
   },
 ];
 
@@ -213,7 +232,11 @@ export const researchDesigns = [
     lead: "Testing causal mechanisms behind institutional trust and persuasion.",
     description:
       "Controlled between-subjects experiments and targeted audience surveys designed to isolate how specific message cues—such as AI persona framing or crisis response timing—shift credibility, skepticism, and behavioral intent.",
-    tools: ["Randomized Experiments", "Survey Instruments", "SPSS Statistical Modeling"],
+    tools: [
+      "Randomized Experiments",
+      "Survey Instruments",
+      "SPSS Statistical Modeling",
+    ],
     exampleProject: "Consumer Trust Behavior in Weight-Loss Treatment",
   },
   {
@@ -233,7 +256,11 @@ export const researchDesigns = [
     lead: "Comparing institutional messaging against mainstream news narratives.",
     description:
       "Systematic coding frameworks that pair visual imagery, spoken/video rhetoric, and print journalism to reveal how organizations and newsrooms assign responsibility during public crises.",
-    tools: ["Visual-Verbal Coding", "Qualitative Content Analysis", "Cross-National Framing"],
+    tools: [
+      "Visual-Verbal Coding",
+      "Qualitative Content Analysis",
+      "Cross-National Framing",
+    ],
     exampleProject: "Treatment Responsibility & COVID-19 Disparities",
   },
   {
@@ -243,7 +270,11 @@ export const researchDesigns = [
     lead: "Combining deep organizational fieldwork with audited computational speed.",
     description:
       "Semi-structured interviews with scientific leaders and practitioners, paired with transparent AI-assisted coding and theming workflows where every output is audited by hand for methodological rigor.",
-    tools: ["Semi-Structured Interviews (N = 45)", "Thematic Coding", "AI + Human Audit"],
+    tools: [
+      "Semi-Structured Interviews (N = 45)",
+      "Thematic Coding",
+      "AI + Human Audit",
+    ],
     exampleProject: "Big Science Crisis-Resilient Strategies (NSF)",
   },
 ];
@@ -254,13 +285,15 @@ export const cvTimeline = {
       period: "Doctoral Degree",
       title: "Ph.D. in Media and Communication",
       institution: "Texas Tech University",
-      detail: "Dissertation: Treatment Responsibility in Racial and Ethnic COVID-19 Disparities: How Do Physicians Matter?",
+      detail:
+        "Dissertation: Treatment Responsibility in Racial and Ethnic COVID-19 Disparities: How Do Physicians Matter?",
     },
     {
       period: "Master's Degree",
       title: "M.A. in Media and Communication",
       institution: "Media & Communication Studies",
-      detail: "Focus on strategic communication, framing, and digital audience behavior.",
+      detail:
+        "Focus on strategic communication, framing, and digital audience behavior.",
     },
   ],
   experience: [
@@ -268,19 +301,22 @@ export const cvTimeline = {
       period: "Academic Appointment",
       title: "Researcher & Instructor of Research Methods",
       institution: "Texas Tech University",
-      detail: "Conducting mixed-methods research on trust, crisis, and health communication while teaching undergraduate research methods.",
+      detail:
+        "Conducting mixed-methods research on trust, crisis, and health communication while teaching undergraduate research methods.",
     },
     {
       period: "NSF Collaboration",
       title: "Research Contributor — Big Science Resilience",
       institution: "CI Compass (NSF Cyberinfrastructure Center of Excellence)",
-      detail: "Interviewed 45 NSF Major Facilities to identify ten adaptive crisis-resilience strategies and communication channel shifts.",
+      detail:
+        "Interviewed 45 NSF Major Facilities to identify ten adaptive crisis-resilience strategies and communication channel shifts.",
     },
     {
       period: "Prior Industry Experience",
       title: "News Editor, Producer & Social Media Strategist",
       institution: "Broadcast & Digital Media (4+ Years)",
-      detail: "Led news production and social audience strategy; authored feature journalism ranking #1 in Google Search.",
+      detail:
+        "Led news production and social audience strategy; authored feature journalism ranking #1 in Google Search.",
     },
   ],
 };
