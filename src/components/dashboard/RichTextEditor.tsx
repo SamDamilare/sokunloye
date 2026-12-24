@@ -7,9 +7,10 @@ import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
 import Placeholder from "@tiptap/extension-placeholder";
 import Highlight from "@tiptap/extension-highlight";
-import Table from "@tiptap/extension-table";
+// import Table from "@tiptap/extension-table";
 import TableRow from "@tiptap/extension-table-row";
 import TableHeader from "@tiptap/extension-table-header";
+import { Table } from "@tiptap/extension-table";
 import TableCell from "@tiptap/extension-table-cell";
 import {
   AlignCenter,
@@ -94,7 +95,7 @@ export default function RichTextEditor({
     if (!editor) return;
     const normalized = fixBullets(normalizeBody(value));
     if (editor.getHTML() !== normalized) {
-      editor.commands.setContent(normalized, false);
+      editor.commands.setContent(normalized, { emitUpdate: false });
     }
   }, [value, editor]);
 
