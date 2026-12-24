@@ -1,18 +1,43 @@
 import DOMPurify from "dompurify";
 
+const decodeHtmlEntities = (text: string): string => {
+  if (typeof document === "undefined") {
+    return text
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, "&");
+  }
+  const textarea = document.createElement("textarea");
+  textarea.innerHTML = text;
+  return textarea.value;
+};
+
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /**
  * Articles written before the rich editor are plain text (paragraphs
- * separated by blank lines). New ones are HTML. This turns either into HTML.
+ * separated by blank lines). New ones are HTML. This also decodes HTML
+ * that may have been accidentally saved as escaped entities (&lt;p&gt;...).
  */
 export function normalizeBody(body: string | null | undefined): string {
-  const text = body ?? "";
-  if (!text.trim()) return "";
-  if (/^\s*</.test(text)) return text; // already HTML
+  const raw = body ?? "";
+  if (!raw.trim()) return "";
 
-  return text
+  const htmlTagRegex =
+    /<\/?(p|div|ul|ol|li|h[1-6]|br|strong|em|b|i|u|table|blockquote|span|a|img)\b/i;
+
+  // Already literal HTML
+  if (htmlTagRegex.test(raw)) return raw;
+
+  // Handle HTML that was accidentally saved as escaped entities (&lt;p&gt;...)
+  const decoded = decodeHtmlEntities(raw);
+  if (htmlTagRegex.test(decoded)) return decoded;
+
+  // Otherwise treat as legacy plain text
+  return raw
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean)

@@ -1,4 +1,11 @@
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  type ReactNode,
+} from "react";
 import {
   researchProjects as fallbackProjects,
   publications as fallbackPublications,
@@ -11,7 +18,12 @@ import {
   fetchDesigns,
   fetchArticles,
 } from "../services/supabaseApi";
-import type { Article, ResearchProject, Publication, ResearchDesign } from "../types";
+import type {
+  Article,
+  ResearchProject,
+  Publication,
+  ResearchDesign,
+} from "../types";
 
 interface SiteDataContextValue {
   projects: ResearchProject[];
@@ -27,14 +39,20 @@ interface SiteDataContextValue {
 const SiteDataContext = createContext<SiteDataContextValue | null>(null);
 
 export function SiteDataProvider({ children }: { children: ReactNode }) {
-  const [projects, setProjects] = useState<ResearchProject[]>(fallbackProjects as ResearchProject[]);
-  const [publications, setPublications] = useState<Publication[]>(fallbackPublications as Publication[]);
-  const [designs, setDesigns] = useState<ResearchDesign[]>(fallbackDesigns as ResearchDesign[]);
+  const [projects, setProjects] = useState<ResearchProject[]>(
+    fallbackProjects as ResearchProject[],
+  );
+  const [publications, setPublications] = useState<Publication[]>(
+    fallbackPublications as Publication[],
+  );
+  const [designs, setDesigns] = useState<ResearchDesign[]>(
+    fallbackDesigns as ResearchDesign[],
+  );
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(isSupabaseConfigured);
-  const [dataSource, setDataSource] = useState<SiteDataContextValue["dataSource"]>(
-    isSupabaseConfigured ? "supabase" : "local-fallback"
-  );
+  const [dataSource, setDataSource] = useState<
+    SiteDataContextValue["dataSource"]
+  >(isSupabaseConfigured ? "supabase" : "local-fallback");
   const [error, setError] = useState<string | null>(null);
 
   const refreshData = useCallback(async () => {
@@ -67,9 +85,10 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
     else firstError ??= results[3].reason;
 
     if (firstError) {
-      const message = firstError instanceof Error
-        ? firstError.message
-        : "Some live portfolio content could not be loaded.";
+      const message =
+        firstError instanceof Error
+          ? firstError.message
+          : "Some live portfolio content could not be loaded.";
       setError(message);
       setDataSource("partial");
     } else {

@@ -2,16 +2,18 @@
 
 @theme {
   --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  --color-paper: #F5F4EE;
-  --color-surface: #FFFFFF;
+  --color-paper: #f5f4ee;
+  --color-surface: #ffffff;
   --color-ink: #193436;
-  --color-muted: #63716C;
-  --color-crimson: #B6513D;
-  --color-teal: #B6513D;
-  --color-stone-border: color-mix(in srgb, #63716C 24%, transparent);
+  --color-muted: #63716c;
+  --color-crimson: #b6513d;
+  --color-teal: #b6513d;
+  --color-stone-border: color-mix(in srgb, #63716c 24%, transparent);
 }
 
 @layer base {
@@ -27,11 +29,17 @@
     color: var(--color-ink);
   }
 
-  h1, h2, .font-editorial {
+  h1,
+  h2,
+  .font-editorial {
     font-family: var(--font-serif);
   }
 
-  button, a, input, textarea, select {
+  button,
+  a,
+  input,
+  textarea,
+  select {
     -webkit-tap-highlight-color: transparent;
   }
 }
@@ -42,8 +50,16 @@
 }
 
 .portfolio-shell header {
-  border-color: color-mix(in srgb, var(--color-muted) 24%, transparent) !important;
-  background-color: color-mix(in srgb, var(--color-paper) 94%, transparent) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--color-muted) 24%,
+    transparent
+  ) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--color-paper) 94%,
+    transparent
+  ) !important;
 }
 
 .portfolio-shell section[id] {
@@ -51,7 +67,11 @@
 }
 
 .portfolio-shell > main > section {
-  border-color: color-mix(in srgb, var(--color-muted) 24%, transparent) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--color-muted) 24%,
+    transparent
+  ) !important;
 }
 
 .portfolio-shell > main > section:nth-of-type(even) {
@@ -64,7 +84,11 @@
 
 .portfolio-shell [class*="border-[#E6E2DA]"],
 .portfolio-shell [class*="border-[#D8D3C8]"] {
-  border-color: color-mix(in srgb, var(--color-muted) 24%, transparent) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--color-muted) 24%,
+    transparent
+  ) !important;
 }
 
 .portfolio-shell [class*="text-[#111827]"],
@@ -119,12 +143,24 @@
 }
 
 .dashboard-shell header {
-  border-color: color-mix(in srgb, var(--color-muted) 24%, transparent) !important;
-  background-color: color-mix(in srgb, var(--color-paper) 95%, transparent) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--color-muted) 24%,
+    transparent
+  ) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--color-paper) 95%,
+    transparent
+  ) !important;
 }
 
 .dashboard-shell [class*="border-[#E6E2DA]"] {
-  border-color: color-mix(in srgb, var(--color-muted) 24%, transparent) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--color-muted) 24%,
+    transparent
+  ) !important;
 }
 
 .dashboard-shell [class*="text-[#111827]"],
@@ -143,4 +179,31 @@
 
 .dashboard-shell [class~="bg-[#8C1D24]"] {
   background-color: var(--color-crimson) !important;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.tiptap table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.tiptap td,
+.tiptap th {
+  border: 1px solid #e6e2da;
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+}
+
+.tiptap th {
+  background-color: #faf9f6;
+  font-weight: 600;
+  text-align: left;
 }
