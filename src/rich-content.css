@@ -118,3 +118,19 @@
 .rich-content .tableWrapper {
   overflow-x: auto;
 }
+
+/* Extra heading levels offered by the Jodit editor */
+.rich-content h1 {
+  font-family: var(--font-serif, Georgia, "Times New Roman", serif);
+  font-size: 2rem;
+  line-height: 1.25;
+  font-weight: 500;
+  color: #111827;
+  margin-top: 1.8em;
+}
+.rich-content h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+  margin-top: 1.4em;
+}

@@ -79,3 +79,10 @@ export function fixBullets(html: string): string {
 
   return root.innerHTML;
 }
+
+/** True when the editor has no visible text, image or table. */
+export function isBodyEmpty(html: string | null | undefined): boolean {
+  const value = html ?? "";
+  if (/<(img|table|hr)\b/i.test(value)) return false;
+  return value.replace(/<[^>]*>|&nbsp;/g, "").trim().length === 0;
+}
