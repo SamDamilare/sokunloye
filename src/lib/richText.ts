@@ -26,3 +26,56 @@ export function normalizeBody(body: string | null | undefined): string {
 export function sanitizeHtml(html: string): string {
   return DOMPurify.sanitize(html, { ADD_ATTR: ["target", "rel"] });
 }
+
+/**
+ * Word / Google Docs often paste "● item" lines separated by line breaks.
+ * This turns those lines into real bullet lists.
+ */
+const LEAD = /^((?:\s|<[^>]+>)*)[●•▪◦‣]\s*/;
+
+export function fixBullets(html: string): string {
+  if (typeof DOMParser === "undefined") return html;
+  const doc = new DOMParser().parseFromString(
+    `<div id="root">${html}</div>`,
+    "text/html",
+  );
+  const root = doc.getElementById("root");
+  if (!root) return html;
+
+  root.querySelectorAll("p").forEach((p) => {
+    if (p.closest("li")) return;
+    const parts = p.innerHTML.split(/<br\s*\/?>/i);
+    if (!parts.some((part) => LEAD.test(part))) return;
+
+    const style = p.getAttribute("style");
+    const out: HTMLElement[] = [];
+    let list: HTMLUListElement | null = null;
+
+    for (const part of parts) {
+      const isBullet = LEAD.test(part);
+      const content = isBullet ? part.replace(LEAD, "$1") : part;
+      if (!content.replace(/<[^>]+>|&nbsp;|\s/g, "")) continue; // blank line
+
+      if (isBullet) {
+        if (!list) {
+          list = doc.createElement("ul");
+          out.push(list);
+        }
+        const li = doc.createElement("li");
+        const para = doc.createElement("p");
+        para.innerHTML = content.trim();
+        li.appendChild(para);
+        list.appendChild(li);
+      } else {
+        list = null;
+        const para = doc.createElement("p");
+        if (style) para.setAttribute("style", style);
+        para.innerHTML = content.trim();
+        out.push(para);
+      }
+    }
+    p.replaceWith(...out);
+  });
+
+  return root.innerHTML;
+}

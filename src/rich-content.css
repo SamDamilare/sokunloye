@@ -88,3 +88,33 @@
 .rich-content .ProseMirror-selectednode {
   outline: 2px solid #0f5c6e;
 }
+
+/* Tables */
+.rich-content table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 0.95em;
+}
+.rich-content th,
+.rich-content td {
+  border: 1px solid #e6e2da;
+  padding: 0.5rem 0.7rem;
+  vertical-align: top;
+  text-align: left;
+}
+.rich-content th {
+  background: #f4f1ea;
+  font-weight: 600;
+  color: #111827;
+}
+.rich-content td > p,
+.rich-content th > p {
+  margin: 0;
+}
+.rich-content .selectedCell {
+  background: #e6f0f2;
+}
+.rich-content .tableWrapper {
+  overflow-x: auto;
+}
